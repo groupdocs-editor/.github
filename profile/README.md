@@ -3,7 +3,7 @@
 <h3 align="center">On-premise document editing API that turns Word, Excel, PowerPoint, TXT, and HTML into WYSIWYG HTML and saves back with pixel-perfect fidelity</h3>
 
 <p>
-  <strong>GroupDocs.Editor</strong> is a server-side document editing SDK for .NET and Java that converts popular office formats to clean HTML for in-browser editing, then renders back to DOCX, XLSX, PPTX, PDF, HTML, or TXT with layout, fonts, and resources preserved. Build secure, self-hosted editors without Office Automation.
+  <strong>GroupDocs.Editor</strong> is a server-side document editing SDK for .NET, Java, Node.js, and Python that converts popular office formats to clean HTML for in-browser editing, then renders back to DOCX, XLSX, PPTX, PDF, HTML, or TXT with layout, fonts, and resources preserved. Build secure, self-hosted editors without Office Automation.
 </p>
 
 [![Product Page](https://img.shields.io/badge/Product%20Page-2865E0?style=for-the-badge&logo=appveyor&logoColor=white)](https://products.groupdocs.com/editor/)
@@ -16,6 +16,7 @@
 [![Temp License](https://img.shields.io/badge/Temp%20License-2865E0?style=for-the-badge&logo=rocket&logoColor=white)](https://purchase.groupdocs.com/temporary-license)
 
 ## Latest Editor News & Updates
+- New **GroupDocs.Editor for Python via .NET** released on [PyPI](https://pypi.org/project/groupdocs-editor-net/) — edit DOCX, XLSX, PPTX, and PDF as HTML directly from Python.
 - Published [GroupDocs.Editor 25.12](https://www.nuget.org/packages/GroupDocs.Editor/) with faster HTML generation, improved font embedding, and smaller resource bundles.
 - Added sample flows for **DOCX → editable HTML → DOCX/PDF** and **multi-sheet XLSX editing** in .NET and Java examples.
 
@@ -84,6 +85,28 @@ async function run() {
 run().catch(console.error);
 ```
 
+### Python Document Editing (Python via .NET)
+Python API that wraps the .NET engine to convert Office/PDF/HTML/TXT to editable HTML and save back with full layout fidelity.
+- **GroupDocs.Editor-for-Python-via-.NET**: Pythonic `Editor`/`EditableDocument` API for DOCX/XLSX/PPTX/PDF ↔ HTML flows, worksheet selection, and resource extraction.  
+  Repo: https://github.com/groupdocs-editor/GroupDocs.Editor-for-Python-via-.NET
+
+```python
+# Convert DOCX to HTML, edit the markup, then save back to DOCX
+from groupdocs.editor import Editor, EditableDocument
+from groupdocs.editor.formats import WordProcessingFormats
+from groupdocs.editor.options import WordProcessingSaveOptions
+
+with Editor("input.docx") as editor:
+    original = editor.edit()                       # open for edit
+    html = original.get_embedded_html()            # send to your WYSIWYG editor
+
+    edited_html = html.replace("Old text", "New text")  # ... user edits ...
+
+    edited = EditableDocument.from_markup(edited_html)
+    save_options = WordProcessingSaveOptions(WordProcessingFormats.DOCX)
+    editor.save(edited, "output.docx", save_options)
+```
+
 ## Business Use-Cases
 - Embed **DOCX/XLSX/PPTX/PDF online editors** in portals, CRMs, and ECMs without Office COM or third-party services.
 - Generate editable templates for **contracts, proposals, and SOWs**, then save back to PDF or Office formats.
@@ -97,14 +120,17 @@ run().catch(console.error);
 - Round-trip fidelity: preserve fonts, lists, tables, headers/footers, track changes, and document metadata on save.
 - Flexible outputs: save back to DOCX, XLSX, PPTX, HTML, MHTML, or PDF with font embedding and resource bundling.
 - Performance & scale: stream-based processing, partial worksheet loading, and configurable memory/resource handling.
-- Cross-platform: .NET Framework/Core/6+ and Java SE/EE on Windows/Linux/macOS; works with your preferred WYSIWYG editors.
+- Cross-platform: .NET Framework/Core/6+, Java SE/EE, Node.js, and Python 3.x on Windows/Linux/macOS; works with your preferred WYSIWYG editors.
 
 ## Getting Started
 - .NET: `Install-Package GroupDocs.Editor` or `dotnet add package GroupDocs.Editor`
 - Java: add `com.groupdocs:groupdocs-editor` from Maven Central.
+- Node.js: `npm i @groupdocs/groupdocs.editor`
+- Python: `pip install groupdocs-editor-net`
 - Clone samples:  
   - .NET examples: `git clone https://github.com/groupdocs-editor/GroupDocs.Editor-for-.NET`  
-  - Java examples: `git clone https://github.com/groupdocs-editor/GroupDocs.Editor-for-Java`
+  - Java examples: `git clone https://github.com/groupdocs-editor/GroupDocs.Editor-for-Java`  
+  - Python via .NET: `git clone https://github.com/groupdocs-editor/GroupDocs.Editor-for-Python-via-.NET`
 - Request a [temporary license](https://purchase.groupdocs.com/temporary-license) for full-feature evaluation.
 - Run example projects to see DOCX/XLSX/PPTX → HTML → DOCX/PDF editing flows.
 
@@ -114,4 +140,4 @@ run().catch(console.error);
 - Temporary license: https://purchase.groupdocs.com/temporary-license
 
 ## Tags
-`document-editor-api` `online-document-editing` `wysiwyg-html-editing` `docx-to-html` `html-to-docx` `xlsx-to-html` `powerpoint-editing` `pdf-editing` `server-side-editor` `document-conversion-and-editing` `on-premise-document-editing` `office-to-html` `html-to-office` `spreadsheet-html-editor` `presentation-html-editor` `document-roundtrip` `font-embedding` `resource-extraction` `cross-platform-editor-sdk` `self-hosted-document-editor` `com-free-editing`
+`document-editor-api` `online-document-editing` `wysiwyg-html-editing` `docx-to-html` `html-to-docx` `xlsx-to-html` `powerpoint-editing` `pdf-editing` `server-side-editor` `document-conversion-and-editing` `on-premise-document-editing` `office-to-html` `html-to-office` `spreadsheet-html-editor` `presentation-html-editor` `document-roundtrip` `font-embedding` `resource-extraction` `cross-platform-editor-sdk` `self-hosted-document-editor` `com-free-editing` `python-document-editing` `edit-documents-python` `nodejs-document-editing`
