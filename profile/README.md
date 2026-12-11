@@ -107,6 +107,22 @@ with Editor("input.docx") as editor:
     editor.save(edited, "output.docx", save_options)
 ```
 
+### MCP Server for AI Agents (Claude, Cursor, Copilot)
+Let AI agents edit Word, Excel, PowerPoint and PDF documents, replace text and fill form fields without losing formatting through the GroupDocs engine — **locally over MCP**; no uploads, no cloud, works in evaluation mode out of the box and with your existing license.
+* **[GroupDocs.Editor.Mcp](https://github.com/groupdocs-editor/GroupDocs.Editor.Mcp)**: The MCP server (MIT) — one-click IDE install buttons, Docker image, NuGet tool.
+* **[GroupDocs.Mcp.Installer](https://github.com/groupdocs/GroupDocs.Mcp.Installer)**: Cross-platform installer — wizard, per-client registration (Claude Desktop, Claude Code, VS Code, VS 2022, Cursor, Windsurf, Cline, Codex), and post-install verification.
+* **[GroupDocs.Editor.Mcp.Tests](https://github.com/groupdocs-editor/GroupDocs.Editor.Mcp.Tests)**: Integration suite that verifies every published release on Linux/macOS/Windows.
+
+```bash
+# Install and run in one command (.NET 10), then just ask your agent:
+dnx GroupDocs.Editor.Mcp --yes
+```
+
+> "Replace 'ACME Ltd' with 'Contoso Inc' in agreement.docx and keep the formatting."
+> "Fill the form fields of application.docx from this data."
+
+🌐 [Product page](https://products.groupdocs.com/editor/mcp/) · 📘 [MCP documentation](https://docs.groupdocs.com/editor/mcp/) · 📦 [NuGet](https://www.nuget.org/packages/GroupDocs.Editor.Mcp) · 🐳 [Docker](https://github.com/orgs/groupdocs-editor/packages/container/package/editor-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-editor/groupdocs-editor-mcp) · [All GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/)
+
 ## Business Use-Cases
 - Embed **DOCX/XLSX/PPTX/PDF online editors** in portals, CRMs, and ECMs without Office COM or third-party services.
 - Generate editable templates for **contracts, proposals, and SOWs**, then save back to PDF or Office formats.
